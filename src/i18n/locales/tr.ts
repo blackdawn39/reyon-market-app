@@ -81,6 +81,7 @@ export const tr = {
     seeCategory: 'Reyona git',
     notFoundTitle: 'Ürün bulunamadı',
     notFoundText: 'Ürün silinmiş ya da bağlantı hatalı olabilir.',
+    detailsFailed: 'Kargo, garanti, iade bilgileri ve yorumlar yüklenemedi.',
   },
   categories: {
     beauty: 'Güzellik',
@@ -173,6 +174,9 @@ export const tr = {
     changeAddress: 'Teslimat adresini değiştir',
     placeOrder: 'Siparişi onayla',
     demoNote: 'Bu bir demo: ödeme alınmaz, ürün gönderilmez.',
+    checkingPrices: 'Güncel fiyatlar alınıyor…',
+    pricesFailed:
+      'Güncel fiyat ve stoklar alınamadı. Sipariş için bağlantınızı kontrol edip tekrar deneyin.',
     backToCart: 'Sepete dön',
     noAddressTitle: 'Teslimat adresi seçilmedi',
     noAddressText: 'Siparişi tamamlamak için bir adres ekleyin ya da seçin.',
@@ -212,6 +216,8 @@ export const tr = {
     deleteFailed: 'Silinemedi. Bağlantınızı kontrol edip tekrar deneyin.',
     addressSaved: 'Adres kaydedildi',
     addressRemoved: 'Adres silindi',
+    cartRemoved: 'Stokta kalmadığı için sepetten çıkarıldı: {{titles}}.',
+    cartUpdated: 'Sepette fiyatı ya da adedi güncellendi: {{titles}}.',
   },
   error: {
     title: 'Bir şeyler ters gitti',

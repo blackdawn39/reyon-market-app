@@ -35,3 +35,13 @@ $row-height: 2.75rem;
   border-radius: var(--radius-sm);
   background: var(--surface-sunken);
 }
+
+.error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  max-width: 24rem;
+  margin-bottom: 0.75rem;
+  color: var(--danger-text);
+}

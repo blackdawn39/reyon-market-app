@@ -1,6 +1,7 @@
-import { Formik } from 'formik';
-import { useState } from 'react';
+import { Formik, type FormikProps } from 'formik';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useBlocker } from 'react-router-dom';
 import { number, object, string } from 'yup';
 import { useAppDispatch, useAppStore } from '@/app/hooks';
 import { Button } from '@/components/Button';
@@ -64,7 +65,35 @@ export function ProductFormDialog({ product, categories, onClose }: ProductFormD
   const [updateProduct] = useUpdateProductMutation();
 
   const isMounted = useIsMounted();
-  const [isAskingToDiscard, setIsAskingToDiscard] = useState(false);
+  const [isAskingToClose, setIsAskingToClose] = useState(false);
+
+  const initialValues = {
+    title: product?.title ?? '',
+    price: product?.price ?? '',
+    stock: product?.stock ?? '',
+    category: product?.category ?? '',
+    description: product?.description ?? '',
+    thumbnail: product?.thumbnail ?? '',
+  };
+
+  // Geri tuşu ya da bir bağlantı da yazılanları sormadan silmesin. Filtrelerin adrese
+  // yazılması (replace) sayfadan çıkmak değildir, engellenmez.
+  const formik = useRef<FormikProps<typeof initialValues>>(null);
+  const blocker = useBlocker(
+    ({ historyAction }) =>
+      historyAction !== 'REPLACE' &&
+      Boolean(formik.current?.dirty) &&
+      !formik.current?.isSubmitting,
+  );
+  const isAskingToDiscard = isAskingToClose || blocker.state === 'blocked';
+  const keepEditing = () => {
+    setIsAskingToClose(false);
+    blocker.reset?.();
+  };
+  const discard = () => {
+    onClose();
+    blocker.proceed?.();
+  };
 
   const save = async (draft: ProductDraft) => {
     try {
@@ -91,14 +120,8 @@ export function ProductFormDialog({ product, categories, onClose }: ProductFormD
 
   return (
     <Formik
-      initialValues={{
-        title: product?.title ?? '',
-        price: product?.price ?? '',
-        stock: product?.stock ?? '',
-        category: product?.category ?? '',
-        description: product?.description ?? '',
-        thumbnail: product?.thumbnail ?? '',
-      }}
+      innerRef={formik}
+      initialValues={initialValues}
       validationSchema={productSchema}
       onSubmit={async (values, { setStatus }) => {
         setStatus(undefined);
@@ -107,7 +130,7 @@ export function ProductFormDialog({ product, categories, onClose }: ProductFormD
     >
       {({ dirty, isSubmitting, status }) => {
         // Kayıt sürerken sorulmaz; istek pencere kapansa da tamamlanır.
-        const close = () => (dirty && !isSubmitting ? setIsAskingToDiscard(true) : onClose());
+        const close = () => (dirty && !isSubmitting ? setIsAskingToClose(true) : onClose());
         return (
           <Dialog
             title={product ? t('products.edit') : t('products.add')}
@@ -179,10 +202,7 @@ export function ProductFormDialog({ product, categories, onClose }: ProductFormD
                 </Button>
               </div>
               {isAskingToDiscard && (
-                <DiscardChanges
-                  onKeepEditing={() => setIsAskingToDiscard(false)}
-                  onDiscard={onClose}
-                />
+                <DiscardChanges onKeepEditing={keepEditing} onDiscard={discard} />
               )}
             </ValidatedForm>
           </Dialog>

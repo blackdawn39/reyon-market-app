@@ -203,6 +203,22 @@ it('kaydedilmemiş değişikliği sormadan kapatmaz', async () => {
   expect(fetchMock).toHaveBeenCalledTimes(1);
 });
 
+it('kaydedilmemiş formdan sayfa değiştirmeden önce sorar', async () => {
+  const { router } = renderApp('/');
+  await chooseAction('Elma', 'düzenle');
+  await userEvent.type(await screen.findByLabelText('Ürün adı'), ' kırmızı');
+
+  await act(() => router.navigate('/cart'));
+  expect(router.state.location.pathname).toBe('/');
+  await userEvent.click(screen.getByRole('button', { name: 'Düzenlemeye dön' }));
+  expect(screen.getByLabelText('Ürün adı')).toHaveValue('Elma kırmızı');
+
+  await act(() => router.navigate('/cart'));
+  await userEvent.click(screen.getByRole('button', { name: 'Kaydetmeden kapat' }));
+  expect(router.state.location.pathname).toBe('/cart');
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+});
+
 it('değişiklik yoksa formu sormadan kapatır', async () => {
   renderApp('/');
   await chooseAction('Elma', 'düzenle');

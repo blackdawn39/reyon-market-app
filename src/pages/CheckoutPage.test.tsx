@@ -1,6 +1,6 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeAll, expect, it } from 'vitest';
+import { beforeAll, beforeEach, expect, it, vi } from 'vitest';
 import { makeProduct, renderApp } from '@/test/utils';
 
 // Adres sayfası lazy; ilk derlemesi yavaş makinede findBy süresini aşmasın.
@@ -18,6 +18,14 @@ const address = {
 };
 const cart = { items: [{ product: makeProduct({ price: 10 }), quantity: 2 }] };
 const addresses = { items: [address], selectedId: 'a' };
+const fetchMock = vi.fn<(request: Request) => Promise<Response>>();
+
+beforeEach(() => {
+  fetchMock
+    .mockReset()
+    .mockImplementation(async () => Response.json({ products: cart.items.map((i) => i.product) }));
+  vi.stubGlobal('fetch', fetchMock);
+});
 
 it('adresten onaya kadar siparişi tamamlar ve sepeti boşaltır', async () => {
   const { router, getState } = renderApp('/addresses', { cart, addresses });
@@ -77,4 +85,32 @@ it('bulunulan adımı gösterir, tamamlanan adıma geri götürür', async () =>
   expect(steps.getByText('Onay')).toHaveAttribute('aria-current', 'step');
   await userEvent.click(steps.getByRole('link', { name: 'Sepet, tamamlandı' }));
   expect(router.state.location.pathname).toBe('/cart');
+});
+
+it('güncel fiyatlar gelmeden onaylatmaz, gelmezse tekrar denetir', async () => {
+  fetchMock.mockResolvedValueOnce(new Response(null, { status: 500 }));
+  renderApp('/checkout', { cart, addresses });
+  expect(screen.getByRole('button', { name: 'Güncel fiyatlar alınıyor…' })).toBeDisabled();
+
+  await userEvent.click(await screen.findByRole('button', { name: 'Tekrar dene' }));
+  expect(await screen.findByRole('button', { name: 'Siparişi onayla' })).toBeEnabled();
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+});
+
+it('stoğu biten ürünü siparişe katmaz, bunu bildirir', async () => {
+  const gone = makeProduct({ id: 2, title: 'Armut', price: 5 });
+  fetchMock.mockImplementation(async () =>
+    Response.json({ products: [makeProduct({ price: 12 }), { ...gone, stock: 0 }] }),
+  );
+  const { getState } = renderApp('/checkout', {
+    cart: { items: [...cart.items, { product: gone, quantity: 1 }] },
+    addresses,
+  });
+  await userEvent.click(await screen.findByRole('button', { name: 'Siparişi onayla' }));
+  expect(getState().orders.items[0]?.items).toEqual([
+    { product: makeProduct({ price: 12 }), quantity: 2 },
+  ]);
+  expect(screen.getByRole('status')).toHaveTextContent(
+    'Stokta kalmadığı için sepetten çıkarıldı: Armut. Sepette fiyatı ya da adedi güncellendi: Elma.',
+  );
 });

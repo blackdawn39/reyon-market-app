@@ -1,6 +1,6 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { makeProduct, renderApp } from '@/test/utils';
 
 const product = makeProduct({ price: 10 });
@@ -53,4 +53,22 @@ it('son adet azaltılırken onay ister', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Azalt' }));
   expect(screen.getByRole('dialog', { name: QUESTION })).toBeInTheDocument();
   expect(store.getState().cart.items).toHaveLength(1);
+});
+
+it('güncel listede değişmeyen sepet için bildirim göstermez', async () => {
+  const fetchMock = vi.fn(async () => Response.json({ products: [product] }));
+  vi.stubGlobal('fetch', fetchMock);
+  open(2);
+  await vi.waitFor(() => expect(fetchMock).toHaveBeenCalled());
+  await new Promise((resolve) => setTimeout(resolve, 50));
+  expect(screen.queryByText(/güncellendi|çıkarıldı/)).not.toBeInTheDocument();
+});
+
+it('azalan stok adedi düşürür ve bunu bildirir', async () => {
+  vi.stubGlobal('fetch', async () => Response.json({ products: [{ ...product, stock: 1 }] }));
+  open(3);
+  expect(
+    await screen.findByText('Sepette fiyatı ya da adedi güncellendi: Elma.'),
+  ).toBeInTheDocument();
+  expect(screen.getByText('Toplam').parentElement).toHaveTextContent('$10,00');
 });

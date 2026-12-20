@@ -1,5 +1,6 @@
 import { combineReducers, configureStore, createAction } from '@reduxjs/toolkit';
 import { addressesReducer } from '@/features/addresses/addressesSlice';
+import { cartChanges } from '@/features/cart/cartChanges';
 import { cartReducer } from '@/features/cart/cartSlice';
 import { favoritesReducer } from '@/features/favorites/favoritesSlice';
 import { ordersReducer } from '@/features/orders/ordersSlice';
@@ -36,7 +37,8 @@ export const createStore = (preloadedState?: Partial<RootState>) =>
   configureStore({
     reducer: rootReducer,
     preloadedState,
-    middleware: (getDefault) => getDefault().concat(productsApi.middleware),
+    middleware: (getDefault) =>
+      getDefault().prepend(cartChanges.middleware).concat(productsApi.middleware),
   });
 
 export type AppStore = ReturnType<typeof createStore>;

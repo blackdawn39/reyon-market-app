@@ -13,6 +13,7 @@ import { selectCartItems } from '@/features/cart/cartSlice';
 import { Receipt } from '@/features/cart/Receipt';
 import { CheckoutSteps } from '@/features/orders/CheckoutSteps';
 import { orderPlaced } from '@/features/orders/ordersSlice';
+import { useGetProductsQuery } from '@/features/products/productsApi';
 import styles from './CheckoutPage.module.scss';
 
 export function CheckoutPage() {
@@ -22,6 +23,9 @@ export function CheckoutPage() {
   const items = useAppSelector(selectCartItems);
   const address = useAppSelector(selectDeliveryAddress);
   const [placed, setPlaced] = useState(false);
+  // Sepet, liste gelince güncel fiyat ve stokla yenilenir; ondan önce eski kopyayla
+  // sipariş verilmesin.
+  const { isSuccess: isCartFresh, isError, isFetching, refetch } = useGetProductsQuery();
 
   // Sipariş sepeti boşaltır; onay ekranı gelene kadar "Sepetiniz boş" görünmesin.
   if (placed) return null;
@@ -64,9 +68,17 @@ export function CheckoutPage() {
           <AddressDetails address={address} />
         </section>
         <Receipt title={t('checkout.items')} items={items}>
-          <Button fullWidth onClick={placeOrder}>
-            {t('checkout.placeOrder')}
+          <Button fullWidth disabled={!isCartFresh} onClick={placeOrder}>
+            {isCartFresh ? t('checkout.placeOrder') : t('checkout.checkingPrices')}
           </Button>
+          {!isCartFresh && isError && !isFetching && (
+            <div role="alert" className={styles.error}>
+              <p>{t('checkout.pricesFailed')}</p>
+              <Button variant="secondary" fullWidth onClick={() => void refetch()}>
+                {t('common.retry')}
+              </Button>
+            </div>
+          )}
           <p className={styles.note}>{t('checkout.demoNote')}</p>
           <Link to={paths.cart} className={styles.back}>
             {t('checkout.backToCart')}

@@ -84,6 +84,7 @@ export const en: typeof tr = {
     seeCategory: 'See department',
     notFoundTitle: 'Product not found',
     notFoundText: 'It may have been deleted, or the link is wrong.',
+    detailsFailed: 'Shipping, warranty and return details and reviews could not be loaded.',
   },
   categories: {
     beauty: 'Beauty',
@@ -176,6 +177,9 @@ export const en: typeof tr = {
     changeAddress: 'Change delivery address',
     placeOrder: 'Place order',
     demoNote: 'This is a demo: no payment is taken and nothing is shipped.',
+    checkingPrices: 'Checking current prices…',
+    pricesFailed:
+      'Current prices and stock could not be loaded. Check your connection and try again to place your order.',
     backToCart: 'Back to cart',
     noAddressTitle: 'No delivery address selected',
     noAddressText: 'Add or select an address to complete your order.',
@@ -215,6 +219,8 @@ export const en: typeof tr = {
     deleteFailed: 'Could not delete. Check your connection and try again.',
     addressSaved: 'Address saved',
     addressRemoved: 'Address deleted',
+    cartRemoved: 'Removed from your cart because it is out of stock: {{titles}}.',
+    cartUpdated: 'Price or quantity updated in your cart: {{titles}}.',
   },
   error: {
     title: 'Something went wrong',

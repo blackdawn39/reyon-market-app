@@ -123,3 +123,25 @@ it('aynı reyondan stoktaki ürünleri önerir ve reyona götürür', async () =
   expect(screen.getByRole('radio', { name: 'Gıda' })).toBeChecked();
   await vi.waitFor(() => expect(router.state.location.search).toBe('?category=groceries'));
 });
+
+it('kargo ve yorumlar yüklenemezse tekrar denetir', async () => {
+  fetchMock.mockImplementation(async (request) =>
+    new URL(request.url).pathname === '/products'
+      ? Response.json({ products: [product] })
+      : new Response(null, { status: 500 }),
+  );
+  renderApp('/products/1');
+  const alert = await screen.findByRole('alert');
+  expect(alert).toHaveTextContent('Kargo, garanti, iade bilgileri ve yorumlar yüklenemedi.');
+
+  fetchMock.mockImplementation(async (request) =>
+    Response.json(
+      new URL(request.url).pathname === '/products'
+        ? { products: [product] }
+        : { images, thumbnail, shippingInformation: 'Ships overnight' },
+    ),
+  );
+  await userEvent.click(within(alert).getByRole('button', { name: 'Tekrar dene' }));
+  expect(await screen.findByText('Ertesi gün kargoda')).toBeInTheDocument();
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+});
