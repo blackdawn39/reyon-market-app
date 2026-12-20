@@ -1,0 +1,59 @@
+@use '@/styles/mixins' as *;
+
+.receipt {
+  --tooth: 0.75rem;
+
+  padding: 1.5rem 1.25rem calc(1.5rem + var(--tooth));
+  background: var(--surface);
+  // Alt kenar, yırtılmış fiş gibi zikzak.
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
+    conic-gradient(from -45deg at bottom, #000 90deg, transparent 0) bottom / calc(var(--tooth) * 2)
+      var(--tooth) repeat-x;
+
+  h2 {
+    font-size: 1.25rem;
+  }
+}
+
+.lines {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  padding: 1rem 0;
+  border-block: 1px dashed var(--border-strong);
+  font-size: 0.9375rem;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  span:first-child {
+    overflow-wrap: anywhere;
+  }
+
+  span:last-child {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-weight: 600;
+
+  & + * {
+    margin-top: 1.25rem;
+  }
+
+  strong {
+    @include price-tag;
+
+    font-size: 1.5rem;
+  }
+}

@@ -1,0 +1,82 @@
+@use '@/styles/mixins' as *;
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+
+  @include large-text-phone {
+    flex-direction: column;
+  }
+
+  max-width: 28rem;
+  margin-bottom: 1.25rem;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+
+  li {
+    display: flex;
+    align-items: center;
+
+    // Adımları bağlayan çizgi.
+    &:not(:first-child) {
+      flex: 1;
+
+      &::before {
+        flex: 1;
+        min-width: 0.75rem;
+        height: 2px;
+        margin-inline: 0.375rem;
+        background: var(--step-line, var(--border-strong));
+        content: '';
+
+        @include large-text-phone {
+          display: none;
+        }
+      }
+    }
+  }
+
+  a,
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    color: inherit;
+  }
+}
+
+.marker {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.steps .done {
+  --step-line: var(--primary);
+
+  color: var(--primary);
+
+  .marker {
+    border-color: currentColor;
+  }
+}
+
+.steps .current {
+  --step-line: var(--primary);
+
+  color: var(--text);
+
+  .marker {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+}

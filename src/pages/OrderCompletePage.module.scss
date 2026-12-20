@@ -1,0 +1,46 @@
+.page {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 32rem;
+  margin: 0 auto;
+}
+
+.header {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  text-align: center;
+
+  svg {
+    color: var(--primary);
+  }
+
+  h1 {
+    margin: 0.5rem 0;
+    font-size: 1.75rem;
+    outline: none;
+  }
+
+  p {
+    color: var(--text-muted);
+  }
+}
+
+.panel {
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+
+  h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+  }
+}
+
+.note {
+  margin-top: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  text-align: center;
+}

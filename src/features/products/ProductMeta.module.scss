@@ -1,0 +1,26 @@
+@use '@/styles/mixins' as *;
+
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  min-height: 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.inCart {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.srOnly {
+  @include visually-hidden;
+}

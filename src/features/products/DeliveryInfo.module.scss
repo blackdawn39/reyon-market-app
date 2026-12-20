@@ -1,0 +1,37 @@
+$row-height: 2.75rem;
+
+.list {
+  max-width: 24rem;
+  margin-bottom: 0.75rem;
+  border-block: 1px solid var(--border);
+
+  > div {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(auto, 5rem) 1fr;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: $row-height;
+
+    & + div {
+      border-top: 1px solid var(--border);
+    }
+  }
+
+  svg,
+  dt {
+    color: var(--text-muted);
+  }
+
+  dd {
+    font-weight: 600;
+  }
+}
+
+.skeleton {
+  max-width: 24rem;
+  margin-bottom: 0.75rem;
+  // Üç satır ve aralarındaki çizgiler.
+  height: calc(3 * #{$row-height} + 4px);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+}

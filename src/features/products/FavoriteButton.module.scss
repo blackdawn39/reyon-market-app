@@ -1,0 +1,8 @@
+.favorite {
+  background: var(--surface);
+}
+
+.isFavorite,
+.isFavorite:hover:not(:disabled) {
+  color: var(--danger-text);
+}

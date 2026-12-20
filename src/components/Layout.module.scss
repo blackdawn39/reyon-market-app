@@ -1,0 +1,34 @@
+.main {
+  --footer-height: calc(var(--tabbar-height) + var(--buybar-height) + 4rem + 1px);
+
+  max-width: 80rem;
+  // Kısa sayfada da alt bilgi ekranın altında durur; 1px üst menünün çizgisidir.
+  min-height: calc(100dvh - var(--header-height) - var(--footer-height));
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2rem;
+  outline: none;
+}
+
+.footer {
+  // Alttaki sabit çubuklar yazıyı örtmez.
+  padding: 1.25rem 1rem calc(var(--tabbar-height) + var(--buybar-height) + 1.25rem);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  text-align: center;
+}
+
+.skipLink {
+  position: fixed;
+  z-index: 30;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: var(--on-primary);
+
+  &:not(:focus) {
+    transform: translateY(-200%);
+  }
+}

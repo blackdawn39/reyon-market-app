@@ -1,0 +1,27 @@
+@use '@/styles/mixins' as *;
+
+.layout {
+  display: grid;
+  align-items: start;
+  gap: 2rem;
+
+  @include from-desktop {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  > section > h2 {
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+  }
+}
+
+.panel {
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.next {
+  margin-top: 1rem;
+}

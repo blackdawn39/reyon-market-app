@@ -1,0 +1,21 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  min-height: 2.75rem;
+  margin-bottom: 1.25rem;
+
+  h1 {
+    font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+    letter-spacing: -0.02em;
+  }
+}
+
+.note {
+  color: var(--text-muted);
+}
+
+.action {
+  margin-left: auto;
+}

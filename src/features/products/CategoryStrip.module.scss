@@ -1,0 +1,117 @@
+@use '@/styles/mixins' as *;
+
+$strip-height: 7rem;
+
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  // Mobilde şerit ekranın kenarına kadar uzanır; kesilen karo devamı olduğunu gösterir.
+  margin: 0 -1rem 1rem;
+
+  @include from-tablet {
+    margin-inline: 0;
+  }
+}
+
+.arrow {
+  display: none;
+
+  @include from-tablet {
+    display: inline-grid;
+  }
+}
+
+.strip {
+  position: relative;
+  display: flex;
+  flex: 1;
+  gap: 0.25rem;
+  min-width: 0;
+  height: $strip-height;
+  padding-inline: 1rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  @include from-tablet {
+    padding-inline: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  width: 6rem;
+  padding-top: 0.25rem;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--text);
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    // Safari radyo düğmesini inset ile genişletmez.
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  &:has(:checked) {
+    color: var(--primary);
+  }
+}
+
+.picture {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 4.25rem;
+  height: 4.25rem;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: var(--radius-lg);
+  background: var(--surface-sunken);
+
+  :hover > & {
+    border-color: var(--border-strong);
+  }
+
+  :checked + & {
+    border-color: var(--primary);
+  }
+
+  :focus-visible + & {
+    outline: 3px solid var(--primary);
+    outline-offset: 1px;
+  }
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.skeleton {
+  height: $strip-height;
+  margin-bottom: 1rem;
+  border-radius: var(--radius-lg);
+  background: var(--surface-sunken);
+}

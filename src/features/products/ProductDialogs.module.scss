@@ -1,0 +1,40 @@
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.wide,
+.error,
+.discard,
+.form .actions {
+  grid-column: 1 / -1;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.discard {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-weight: 600;
+
+  // Odaklanınca alt satıra inen ikinci düğme de görünsün.
+  button {
+    scroll-margin-bottom: 5rem;
+  }
+}
+
+.error {
+  color: var(--danger-text);
+}

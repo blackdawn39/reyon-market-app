@@ -1,0 +1,16 @@
+.frame {
+  display: grid;
+  // Sabit iz: görsel çerçeveyi büyütmesin, içine sığsın.
+  grid-template: 100% / 100%;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--image-bg);
+  color: #5d6b65;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}

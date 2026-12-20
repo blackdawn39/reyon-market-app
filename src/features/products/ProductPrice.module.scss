@@ -1,0 +1,51 @@
+@use '@/styles/mixins' as *;
+
+.price {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+}
+
+// Detayda yer geniş: eski fiyat etiketin sağına geçer, mobilde ilk ekrana sığar.
+.large {
+  display: flex;
+  flex-flow: row-reverse wrap-reverse;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem 0.75rem;
+}
+
+.tag {
+  @include price-tag;
+
+  font-size: 1.125rem;
+
+  .large & {
+    font-size: 1.5rem;
+  }
+}
+
+.discount {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+
+  .large & {
+    font-size: 1rem;
+  }
+}
+
+.rate {
+  padding: 0 0.375rem;
+  border-radius: 0.25rem;
+  background: var(--danger);
+  color: var(--on-danger);
+  font-weight: 700;
+}
+
+.srOnly {
+  @include visually-hidden;
+}

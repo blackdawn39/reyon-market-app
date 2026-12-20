@@ -1,0 +1,65 @@
+@use '@/styles/mixins' as *;
+
+.region {
+  position: fixed;
+  z-index: 20;
+  right: 1rem;
+  bottom: calc(var(--tabbar-height) + var(--buybar-height) + 1rem);
+  left: 1rem;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+
+  @include from-tablet {
+    bottom: 1.5rem;
+  }
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  max-width: 28rem;
+  padding: 0.75rem 1.125rem;
+  border-radius: var(--radius-sm);
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.25);
+  animation: rise 0.2s ease-out;
+  pointer-events: auto;
+}
+
+.undo {
+  flex: none;
+  min-height: 2.75rem;
+  margin: -0.5rem -0.625rem -0.5rem 0;
+  padding: 0 0.625rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline-color: currentColor;
+    outline-offset: -4px;
+  }
+}
+
+.error {
+  background: var(--danger);
+  color: var(--on-danger);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}

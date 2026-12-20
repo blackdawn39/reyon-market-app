@@ -1,0 +1,105 @@
+@use '@/styles/mixins' as *;
+
+.card {
+  display: grid;
+  grid-template-areas:
+    'media media'
+    'title title'
+    'meta meta'
+    'price manage'
+    'actions actions';
+  grid-template-columns: minmax(0, 1fr) auto;
+  // Artan boşluk fiyat satırının üstünde kalır; düğmeler yan yana kartlarda hizalanır.
+  grid-template-rows: auto auto 1fr auto auto;
+  align-items: center;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  // Ekran dışındaki kartların çizimini erteler.
+  content-visibility: auto;
+  contain-intrinsic-height: auto 26rem;
+
+  // Dar kartta uzun fiyat ile menü düğmesi yan yana sığmaz; düğme puanın yanına geçer.
+  @include compact-cards {
+    grid-template-areas:
+      'media media'
+      'title title'
+      'meta manage'
+      'price price'
+      'actions actions';
+    padding: 0.5rem;
+  }
+}
+
+.media {
+  grid-area: media;
+  position: relative;
+  margin-bottom: 0.75rem;
+}
+
+.image {
+  aspect-ratio: 4 / 3;
+}
+
+.favorite {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+
+  // Küçük fotoğrafı örtmesin: kutu küçülür, dokunma alanı 44 piksel kalır.
+  @include compact-cards {
+    top: 0;
+    right: 0;
+    padding: 0.3125rem;
+    border-radius: 0.8125rem;
+    background-clip: content-box;
+  }
+}
+
+.title {
+  grid-area: title;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.meta {
+  grid-area: meta;
+  align-self: start;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.price {
+  grid-area: price;
+  align-self: end;
+}
+
+.manage {
+  grid-area: manage;
+  align-self: end;
+  margin-right: -0.5rem;
+}
+
+.actions {
+  grid-area: actions;
+
+  @include compact-cards {
+    [role='group'] {
+      flex: 1 1 100%;
+      justify-content: space-between;
+    }
+  }
+
+  margin-top: 0.75rem;
+}

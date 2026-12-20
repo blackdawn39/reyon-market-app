@@ -1,0 +1,14 @@
+@use '@/styles/mixins' as *;
+
+.form {
+  display: grid;
+  gap: 1rem;
+
+  @include from-tablet {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.wide {
+  grid-column: 1 / -1;
+}

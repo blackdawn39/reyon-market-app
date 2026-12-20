@@ -1,0 +1,62 @@
+import { screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { beforeAll, expect, it } from 'vitest';
+import { makeProduct, renderApp } from '@/test/utils';
+
+// Adres sayfası lazy; ilk derlemesi yavaş makinede findBy süresini aşmasın.
+beforeAll(() => import('./AddressesPage'));
+
+const address = {
+  id: 'a',
+  firstName: 'Deniz',
+  lastName: 'Kaya',
+  phone: '5321234567',
+  city: 'İzmir',
+  district: 'Konak',
+  addressLine: 'Örnek Sokak 1',
+  doorNumber: '',
+};
+const cart = { items: [{ product: makeProduct({ price: 10 }), quantity: 2 }] };
+const addresses = { items: [address], selectedId: 'a' };
+
+it('adresten onaya kadar siparişi tamamlar ve sepeti boşaltır', async () => {
+  const { router, getState } = renderApp('/addresses', { cart, addresses });
+  await userEvent.click(await screen.findByRole('link', { name: 'Siparişi gözden geçir' }));
+  expect(screen.getByText('Deniz Kaya')).toBeInTheDocument();
+  expect(screen.getByText('Toplam').parentElement).toHaveTextContent('$20,00');
+
+  await userEvent.click(screen.getByRole('button', { name: 'Siparişi onayla' }));
+  expect(await screen.findByRole('heading', { name: 'Siparişiniz alındı' })).toHaveFocus();
+  expect(router.state.location.pathname).toBe('/order-complete');
+  expect(getState().cart.items).toEqual([]);
+  expect(getState().orders.last).toMatchObject({ items: cart.items, address });
+  expect(screen.getByText(/Sipariş no: RM-/)).toBeInTheDocument();
+  expect(screen.getByText('Toplam').parentElement).toHaveTextContent('$20,00');
+});
+
+it('sepet boşken sipariş adımına geçirmez', async () => {
+  renderApp('/addresses', { addresses });
+  await screen.findByText('Deniz Kaya');
+  expect(screen.queryByRole('link', { name: 'Siparişi gözden geçir' })).not.toBeInTheDocument();
+});
+
+it('sepet boşsa ya da adres yoksa onaylatmaz', () => {
+  renderApp('/checkout', { addresses });
+  expect(screen.getByRole('heading', { name: 'Sepetiniz boş' })).toBeInTheDocument();
+  renderApp('/checkout', { cart });
+  expect(screen.getByRole('heading', { name: 'Teslimat adresi seçilmedi' })).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Siparişi onayla' })).not.toBeInTheDocument();
+});
+
+it('sipariş yokken onay ekranı boş durumu gösterir', () => {
+  renderApp('/order-complete');
+  expect(screen.getByRole('heading', { name: 'Henüz siparişiniz yok' })).toBeInTheDocument();
+});
+
+it('bulunulan adımı gösterir, tamamlanan adıma geri götürür', async () => {
+  const { router } = renderApp('/checkout', { cart, addresses });
+  const steps = within(screen.getByRole('navigation', { name: 'Sipariş adımları' }));
+  expect(steps.getByText('Onay')).toHaveAttribute('aria-current', 'step');
+  await userEvent.click(steps.getByRole('link', { name: 'Sepet, tamamlandı' }));
+  expect(router.state.location.pathname).toBe('/cart');
+});

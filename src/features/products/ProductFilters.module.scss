@@ -1,0 +1,43 @@
+@use '@/styles/mixins' as *;
+
+.filters {
+  // Sığmazsa (büyük yazı ayarı) sıralama alt satıra iner.
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+
+  input,
+  select {
+    @include control;
+
+    width: 100%;
+  }
+
+  select {
+    flex: 0 1 8.75rem;
+    text-overflow: ellipsis;
+
+    @include from-tablet {
+      flex-basis: 13rem;
+    }
+  }
+}
+
+.search {
+  position: relative;
+  flex: 1 1 8rem;
+
+  svg {
+    position: absolute;
+    top: 50%;
+    left: 0.875rem;
+    color: var(--text-muted);
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  input {
+    padding-left: 2.5rem;
+  }
+}

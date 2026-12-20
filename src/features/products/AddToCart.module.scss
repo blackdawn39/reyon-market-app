@@ -1,0 +1,10 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.add {
+  flex: 1 1 8rem;
+  padding-inline: 0.75rem;
+}
