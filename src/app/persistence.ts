@@ -13,7 +13,9 @@ const systemTheme = () =>
 const isProduct = (value?: Partial<Product> | null) =>
   typeof value?.id === 'number' &&
   typeof value.title === 'string' &&
+  typeof value.category === 'string' &&
   typeof value.price === 'number' &&
+  typeof value.rating === 'number' &&
   typeof value.stock === 'number';
 
 const isCartItem = (value?: Partial<CartItem> | null) =>
@@ -87,12 +89,22 @@ export function persistStore(store: AppStore) {
     }
   });
 
-  const syncFromOtherTab = (event: StorageEvent) => {
-    if (event.key !== STORAGE_KEY || !event.newValue) return;
+  const sync = () => {
     syncing = true;
     store.dispatch(stateSynced(loadState()));
     syncing = false;
   };
+  const syncFromOtherTab = (event: StorageEvent) => {
+    if (event.key === STORAGE_KEY && event.newValue) sync();
+  };
+  // Geri tuşuyla bellekten dönen sayfa, o sırada yazılanların olayını almamıştır.
+  const syncFromBackCache = (event: PageTransitionEvent) => {
+    if (event.persisted) sync();
+  };
   window.addEventListener('storage', syncFromOtherTab);
-  return () => window.removeEventListener('storage', syncFromOtherTab);
+  window.addEventListener('pageshow', syncFromBackCache);
+  return () => {
+    window.removeEventListener('storage', syncFromOtherTab);
+    window.removeEventListener('pageshow', syncFromBackCache);
+  };
 }

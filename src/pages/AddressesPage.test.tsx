@@ -61,6 +61,17 @@ it('geçerli adresi listeye ekler, seçer ve listeye götürür', async () => {
   expect(screen.getByRole('heading', { name: 'Kayıtlı adresler' })).toHaveFocus();
 });
 
+it('Enter ile kaydettikten sonra yeni adrese hatasız başlanır', async () => {
+  await open();
+  await fillAddress();
+  await userEvent.type(screen.getByLabelText('İlçe'), '{Enter}');
+  await screen.findByRole('radio', { name: /Deniz Kaya/ });
+  await waitFor(() => expect(screen.getByLabelText('Ad')).toHaveValue(''));
+  // İkinci adrese başlanınca, henüz uğranmamış alanlar hata göstermemeli.
+  await userEvent.type(screen.getByLabelText('Ad'), 'Ada');
+  expect(screen.queryByText('Bu alan zorunludur')).not.toBeInTheDocument();
+});
+
 it('aynı adresi ikinci kez eklemez', async () => {
   const { getState } = await open();
   for (let round = 0; round < 2; round += 1) {

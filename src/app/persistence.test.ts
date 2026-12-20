@@ -28,10 +28,15 @@ it.each(['{bozuk', 'null', '{"cart":{"items":5}}'])('bozuk kayıtla (%s) da aç�
 
 it('bozuk satırları atar, sağlam olanları korur', () => {
   const product = makeProduct();
+  const noRating = { ...product, id: 4, rating: undefined };
+  const noCategory = { ...product, id: 5, category: undefined };
   const items = [null, {}, { product, quantity: 0 }, { product, quantity: 2 }];
   localStorage.setItem(
     'reyon-market',
-    JSON.stringify({ cart: { items }, favorites: { items: [null, { id: 3 }, product] } }),
+    JSON.stringify({
+      cart: { items },
+      favorites: { items: [null, { id: 3 }, noRating, noCategory, product] },
+    }),
   );
   const state = loadState();
   expect(state.cart?.items).toEqual([{ product, quantity: 2 }]);
@@ -49,6 +54,17 @@ it('başka sekmedeki değişikliği alır ve üzerine yazmaz', () => {
 
   store.dispatch(themeToggled());
   expect(loadState().cart).toEqual(cart);
+  stop();
+});
+
+it('geri tuşuyla bellekten dönen sayfa yeni kaydı alır', () => {
+  const store = createStore(loadState());
+  const stop = persistStore(store);
+  const cart = { items: [{ product: makeProduct(), quantity: 2 }] };
+  // Bellekte bekleyen sayfaya storage olayı gelmez.
+  localStorage.setItem('reyon-market', JSON.stringify({ cart }));
+  window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+  expect(store.getState().cart).toEqual(cart);
   stop();
 });
 

@@ -53,8 +53,10 @@ export function AddressForm({ onSaved }: { onSaved: () => void }) {
         const address = addressSchema.cast(values);
         dispatch(addressAdded({ ...address, phone: parsePhone(address.phone) ?? address.phone }));
         dispatch(toastShown(t('toast.addressSaved')));
-        resetForm();
+        // Önce odak taşınır: Enter ile kaydedilen alandan sıfırlamadan sonra çıkılsaydı
+        // alan "dokunulmuş" kalır, sıradaki adreste erkenden hata gösterirdi.
         onSaved();
+        resetForm();
       }}
     >
       <ValidatedForm className={styles.form}>
