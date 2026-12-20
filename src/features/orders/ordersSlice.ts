@@ -12,10 +12,14 @@ export interface Order {
 }
 
 export interface OrdersState {
-  last: Order | null;
+  /** En yenisi başta. */
+  items: Order[];
 }
 
-const initialState: OrdersState = { last: null };
+/** Kayıt alanı sınırlı; dolarsa sepet de saklanamaz. */
+const MAX_ORDERS = 50;
+
+const initialState: OrdersState = { items: [] };
 
 const ordersSlice = createSlice({
   name: 'orders',
@@ -29,7 +33,7 @@ const ordersSlice = createSlice({
         return { payload: { ...order, id, placedAt: now.toISOString() } };
       },
       reducer(state, action: PayloadAction<Order>) {
-        state.last = action.payload;
+        state.items = [action.payload, ...state.items].slice(0, MAX_ORDERS);
       },
     },
   },
@@ -37,3 +41,5 @@ const ordersSlice = createSlice({
 
 export const { orderPlaced } = ordersSlice.actions;
 export const ordersReducer = ordersSlice.reducer;
+
+export const selectOrders = (state: { orders: OrdersState }) => state.orders.items;

@@ -52,7 +52,7 @@
   bottom: 0;
   left: 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   height: var(--tabbar-height);
   padding-bottom: env(safe-area-inset-bottom);
   border-top: 1px solid var(--border);
@@ -76,8 +76,8 @@
   justify-content: center;
   gap: 0.125rem;
   color: var(--text-muted);
-  // Dört sekme yan yana; büyük yazıda da ekrandan taşmasın.
-  font-size: min(0.8125rem, 4.2vw);
+  // Beş sekme yan yana; büyük yazıda da ekrandan taşmasın.
+  font-size: min(0.8125rem, 3.6vw);
   font-weight: 600;
   text-decoration: none;
 
@@ -86,11 +86,16 @@
   }
 
   @include from-tablet {
+    min-height: 2.75rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: var(--radius-sm);
+  }
+
+  // Dik tutulan tablette beş bağlantı ancak simge üstte dururken sığar.
+  @include from-desktop {
     flex-direction: row;
     gap: 0.5rem;
-    min-height: 2.75rem;
     padding: 0.5rem 0.75rem;
-    border-radius: var(--radius-sm);
     font-size: 0.9375rem;
   }
 }
@@ -120,6 +125,10 @@
   text-align: center;
 
   @include from-tablet {
+    top: 0;
+  }
+
+  @include from-desktop {
     position: static;
   }
 }

@@ -11,7 +11,8 @@
     conic-gradient(from -45deg at bottom, #000 90deg, transparent 0) bottom / calc(var(--tooth) * 2)
       var(--tooth) repeat-x;
 
-  h2 {
+  h2,
+  h3 {
     font-size: 1.25rem;
   }
 }

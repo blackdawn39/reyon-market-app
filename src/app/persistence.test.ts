@@ -52,18 +52,18 @@ it('başka sekmedeki değişikliği alır ve üzerine yazmaz', () => {
   stop();
 });
 
-it('son siparişi korur, bozuk sipariş ve adresi atar', () => {
+it('siparişleri korur, bozuk sipariş ve adresi atar', () => {
   const address = { id: 'a', phone: '5321234567' };
   const items = [{ product: makeProduct(), quantity: 1 }];
   const last = { id: 'RM-1', placedAt: '2026-01-01T10:00:00.000Z', items, address };
   const save = (state: object) => localStorage.setItem('reyon-market', JSON.stringify(state));
 
-  save({ orders: { last }, addresses: { items: [null, address], selectedId: 'a' } });
-  expect(loadState().orders?.last).toEqual(last);
+  save({ orders: { items: [last] }, addresses: { items: [null, address], selectedId: 'a' } });
+  expect(loadState().orders?.items).toEqual([last]);
   expect(loadState().addresses?.items).toEqual([address]);
 
-  save({ orders: { last: { ...last, placedAt: 'dün' } } });
-  expect(createStore(loadState()).getState().orders.last).toBeNull();
+  save({ orders: { items: [null, { ...last, placedAt: 'dün' }] } });
+  expect(createStore(loadState()).getState().orders.items).toEqual([]);
 });
 
 it('tema seçilene kadar cihazın temasını izler', () => {

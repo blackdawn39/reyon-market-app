@@ -29,9 +29,27 @@ it('adresten onaya kadar siparişi tamamlar ve sepeti boşaltır', async () => {
   expect(await screen.findByRole('heading', { name: 'Siparişiniz alındı' })).toHaveFocus();
   expect(router.state.location.pathname).toBe('/order-complete');
   expect(getState().cart.items).toEqual([]);
-  expect(getState().orders.last).toMatchObject({ items: cart.items, address });
+  expect(getState().orders.items[0]).toMatchObject({ items: cart.items, address });
   expect(screen.getByText(/Sipariş no: RM-/)).toBeInTheDocument();
   expect(screen.getByText('Toplam').parentElement).toHaveTextContent('$20,00');
+});
+
+it('siparişleri en yenisi üstte listeler, ayrıntısını açar', async () => {
+  const order = { items: cart.items, address };
+  renderApp('/orders', {
+    orders: {
+      items: [
+        { ...order, id: 'RM-2', placedAt: '2026-02-02T10:00:00.000Z' },
+        { ...order, id: 'RM-1', placedAt: '2026-01-01T10:00:00.000Z' },
+      ],
+    },
+  });
+  const cards = within(screen.getByRole('main')).getAllByRole('group');
+  expect(cards.map((card) => card.textContent?.match(/RM-\d/)?.[0])).toEqual(['RM-2', 'RM-1']);
+  expect(cards[0]).toHaveTextContent('2 ürün');
+  expect(within(cards[0]!).getByText('Deniz Kaya')).not.toBeVisible();
+  await userEvent.click(within(cards[0]!).getByText('Sipariş no: RM-2'));
+  expect(within(cards[0]!).getByText('Deniz Kaya')).toBeVisible();
 });
 
 it('sepet boşken sipariş adımına geçirmez', async () => {

@@ -41,11 +41,12 @@ npm run dev
 - **Sepet:** miktar artırma ve azaltma, onaylı kaldırma, anlık toplam. Ürün zaten favorideyse modalda yalnızca "Ürünü sepetten çıkar" düğmesi görünür.
 - **Teslimat adresi:** kayıtlı adresler ve Formik + Yup ile doğrulanan adres formu.
 - **Sipariş özeti ve onay:** adres ve ürünlerin son kontrolü, ardından sipariş numaralı onay ekranı.
+- **Siparişlerim:** verilen siparişler, ürün dökümü ve teslimat adresiyle.
 
 ## Testler
 
 - **Birim ve bileşen testleri** (`src/**/*.test.tsx`): Vitest ve Testing Library.
-- **Uçtan uca testler** (`e2e/`): Playwright ile masaüstü Chromium ve iPhone boyutunda WebKit. Sipariş akışını, gerçek tarayıcı isteyen pencere ve menü davranışlarını, erişilebilirliği (axe) ve 320 piksel genişlikte taşmayı dener. API taklit edilir. İlk çalıştırmadan önce tarayıcılar indirilmelidir: `npx playwright install chromium webkit`.
+- **Uçtan uca testler** (`e2e/`): Playwright ile masaüstü Chromium ve iPhone boyutunda WebKit. Sipariş akışını, gerçek tarayıcı isteyen pencere ve menü davranışlarını, erişilebilirliği (axe) ve telefon ve tablet genişliğinde taşmayı dener. API taklit edilir. İlk çalıştırmadan önce tarayıcılar indirilmelidir: `npx playwright install chromium webkit`.
 - **GitHub Actions** her gönderimde ikisini de çalıştırır.
 
 ## Teknolojiler
@@ -78,8 +79,8 @@ src/
 - **Arama, kategori ve sıralama adres çubuğunda tutulur.** Filtreli liste paylaşılabilir, yenilemede ve geri gidince korunur. Menüdeki "Ürünler" kalınan filtrelere döner, logo filtreleri temizler.
 - **Geri alınabilen işler onay sormaz.** Adres silme ve favoriden çıkarma, bildirimdeki "Geri al" ile geri döner.
 - **Kaydedilmemiş ürün formu sormadan kapanmaz.** Değişiklik yoksa soru da çıkmaz.
-- **Sipariş demodur.** Ödeme alınmaz, API'ye istek gönderilmez ve stok düşmez. Yalnızca son sipariş saklanır.
-- **Sepet, favoriler, adresler, son sipariş, tema ve dil `localStorage`'da saklanır.** Tema, kullanıcı seçene kadar cihazın ayarını izler.
+- **Sipariş demodur.** Ödeme alınmaz, API'ye istek gönderilmez ve stok düşmez. Yalnızca bu tarayıcıda, en yeni 50 sipariş saklanır.
+- **Sepet, favoriler, adresler, siparişler, tema ve dil `localStorage`'da saklanır.** Tema, kullanıcı seçene kadar cihazın ayarını izler.
 
 ## Yayına alma
 

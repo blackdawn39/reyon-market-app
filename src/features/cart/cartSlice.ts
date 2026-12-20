@@ -75,9 +75,10 @@ export const selectCartItems = (state: WithCart) => state.cart.items;
 export const selectCartQuantity = (state: WithCart, productId: number) =>
   state.cart.items.find((item) => item.product.id === productId)?.quantity ?? 0;
 
-export const selectCartCount = createSelector(selectCartItems, (items) =>
-  items.reduce((count, item) => count + item.quantity, 0),
-);
+export const countOf = (items: CartItem[]) =>
+  items.reduce((count, item) => count + item.quantity, 0);
+
+export const selectCartCount = createSelector(selectCartItems, countOf);
 
 /** Kayan nokta hatası birikmesin diye sent üzerinden toplanır. */
 export const totalOf = (items: CartItem[]) =>

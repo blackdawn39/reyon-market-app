@@ -7,16 +7,14 @@ import { ButtonLink } from '@/components/Button';
 import { EmptyState } from '@/components/EmptyState';
 import { AddressDetails } from '@/features/addresses/AddressDetails';
 import { Receipt } from '@/features/cart/Receipt';
-import type { Order } from '@/features/orders/ordersSlice';
+import { selectOrders, type Order } from '@/features/orders/ordersSlice';
+import { useFormatDateTime } from '@/utils/useFormatDateTime';
 import styles from './OrderCompletePage.module.scss';
 
 function OrderDetails({ order }: { order: Order }) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
+  const formatDateTime = useFormatDateTime();
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const placedAt = new Intl.DateTimeFormat(i18n.language, {
-    dateStyle: 'long',
-    timeStyle: 'short',
-  }).format(new Date(order.placedAt));
 
   // Basılan düğme yok oldu; ekran okuyucu sonucu başlıktan duysun.
   useEffect(() => headingRef.current?.focus(), []);
@@ -30,7 +28,7 @@ function OrderDetails({ order }: { order: Order }) {
         </h1>
         <p>{t('order.number', { id: order.id })}</p>
         <p>
-          <time dateTime={order.placedAt}>{placedAt}</time>
+          <time dateTime={order.placedAt}>{formatDateTime(order.placedAt)}</time>
         </p>
       </header>
       <section className={styles.panel} aria-labelledby="order-address">
@@ -41,6 +39,9 @@ function OrderDetails({ order }: { order: Order }) {
         <ButtonLink to={paths.products} fullWidth>
           {t('order.continue')}
         </ButtonLink>
+        <ButtonLink to={paths.orders} variant="secondary" fullWidth className={styles.orders}>
+          {t('order.listTitle')}
+        </ButtonLink>
         <p className={styles.note}>{t('order.demoNote')}</p>
       </Receipt>
     </div>
@@ -50,7 +51,7 @@ function OrderDetails({ order }: { order: Order }) {
 /** Son siparişi gösterir; kayıtlı olduğu için sayfa yenilense de kaybolmaz. */
 export function OrderCompletePage() {
   const { t } = useTranslation();
-  const order = useAppSelector((state) => state.orders.last);
+  const order = useAppSelector(selectOrders)[0];
 
   return (
     <>

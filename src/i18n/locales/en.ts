@@ -20,6 +20,7 @@ export const en: typeof tr = {
     favorites: 'Favorites',
     cart: 'Cart',
     addresses: 'Addresses',
+    orders: 'Orders',
   },
   settings: {
     toDark: 'Switch to night theme',
@@ -185,7 +186,9 @@ export const en: typeof tr = {
     continue: 'Continue shopping',
     demoNote: 'The demo order is stored only in this browser.',
     emptyTitle: 'No orders yet',
-    emptyText: 'Your latest order will show up here.',
+    emptyText: 'Your orders will show up here.',
+    listTitle: 'My orders',
+    listNote: 'Demo orders are stored only in this browser; the latest 50 are kept.',
   },
   validation: {
     required: 'This field is required',

@@ -68,6 +68,16 @@ export async function seedUser(
   const state = {
     cart: { items: [{ product: { ...products[0], ...cartProduct }, quantity: 2 }] },
     favorites: { items: [products[1]] },
+    orders: {
+      items: [
+        {
+          id: 'RM-1',
+          placedAt: '2026-01-01T10:00:00.000Z',
+          items: [{ product: products[0], quantity: 99_999 }],
+          address,
+        },
+      ],
+    },
     addresses: { items: [address], selectedId: address.id },
     settings,
   };

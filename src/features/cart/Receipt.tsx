@@ -7,19 +7,21 @@ import styles from './Receipt.module.scss';
 interface ReceiptProps {
   title: string;
   items: CartItem[];
+  /** Fiş bir h2 bölümünün içindeyse h3. */
+  heading?: 'h2' | 'h3';
   /** Toplamın altındaki düğme ve notlar. */
   children?: ReactNode;
 }
 
 /** Market fişi görünümünde ürün dökümü; sepet, sipariş özeti ve onay ekranında ortak. */
-export function Receipt({ title, items, children }: ReceiptProps) {
+export function Receipt({ title, items, heading: Heading = 'h2', children }: ReceiptProps) {
   const { t } = useTranslation();
   const formatPrice = useFormatPrice();
   const titleId = useId();
 
   return (
     <section className={styles.receipt} aria-labelledby={titleId}>
-      <h2 id={titleId}>{title}</h2>
+      <Heading id={titleId}>{title}</Heading>
       <ul className={styles.lines}>
         {items.map(({ product, quantity }) => (
           <li key={product.id}>

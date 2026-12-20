@@ -40,6 +40,10 @@ test('ürün seçiminden sipariş onayına kadar alışveriş tamamlanır', asyn
 
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Siparişiniz alındı' })).toBeVisible();
+
+  await page.getByRole('link', { name: 'Siparişlerim' }).click();
+  await page.getByText(/Sipariş no: RM-/).click();
+  await expect(page.getByText('2 × Red Lipstick')).toBeVisible();
 });
 
 test('reyon seçimi adrese yazılır ve üründen geri dönünce korunur', async ({ page }) => {

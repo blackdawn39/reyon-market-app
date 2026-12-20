@@ -17,6 +17,7 @@ export const tr = {
     favorites: 'Favoriler',
     cart: 'Sepet',
     addresses: 'Adresler',
+    orders: 'Siparişler',
   },
   settings: {
     toDark: 'Gece temasına geç',
@@ -182,7 +183,9 @@ export const tr = {
     continue: 'Alışverişe devam et',
     demoNote: 'Demo siparişi yalnızca bu tarayıcıda saklanır.',
     emptyTitle: 'Henüz siparişiniz yok',
-    emptyText: 'Verdiğiniz son sipariş burada görünür.',
+    emptyText: 'Verdiğiniz siparişler burada görünür.',
+    listTitle: 'Siparişlerim',
+    listNote: 'Demo siparişleri yalnızca bu tarayıcıda saklanır; en yeni 50 sipariş tutulur.',
   },
   validation: {
     required: 'Bu alan zorunludur',

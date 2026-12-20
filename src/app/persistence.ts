@@ -50,7 +50,7 @@ export function loadState(): Partial<PersistedState> {
     ...(Array.isArray(favorites?.items) && {
       favorites: { items: favorites.items.filter(isProduct) },
     }),
-    ...(isOrder(orders?.last) && { orders }),
+    ...(Array.isArray(orders?.items) && { orders: { items: orders.items.filter(isOrder) } }),
     settings: {
       theme: themeChosen ? settings!.theme! : systemTheme(),
       themeChosen,

@@ -1,5 +1,14 @@
 import clsx from 'clsx';
-import { Heart, MapPin, Moon, ShoppingCart, Store, Sun, type LucideIcon } from 'lucide-react';
+import {
+  Heart,
+  MapPin,
+  Moon,
+  ReceiptText,
+  ShoppingCart,
+  Store,
+  Sun,
+  type LucideIcon,
+} from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink } from 'react-router-dom';
@@ -75,6 +84,7 @@ export function Header() {
             badge={<CartCount count={cartCount} />}
           />
           <NavItem to={paths.addresses} icon={MapPin} label={t('nav.addresses')} />
+          <NavItem to={paths.orders} icon={ReceiptText} label={t('nav.orders')} />
         </nav>
 
         <div className={styles.settings}>
