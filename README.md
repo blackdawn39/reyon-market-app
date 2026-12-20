@@ -6,7 +6,7 @@ A grocery and shopping app built by **Fırat Ayer**. Products come from the [Dum
 
 ![Product list](docs/products-light.png)
 
-| Product detail                             | Dark theme, English, aisle filter        |
+| Product detail                             | Dark theme, aisle filter                 |
 | ------------------------------------------ | ---------------------------------------- |
 | ![Product detail](docs/product-detail.png) | ![Dark theme](docs/products-dark-en.png) |
 
