@@ -78,9 +78,10 @@ src/
 - **`price` is treated as the discounted price.** The API gives a discount rate but does not say whether the price already includes it. The struck-through old price is calculated from that rate. Rates below 5% are not shown, and the discount is dropped when a product's price is edited by hand.
 - **The API's canned texts are translated in the app.** Shipping, warranty, returns and reviews come from a small set of English phrases (`apiTexts.ts`). Product names and descriptions stay in English, as in the API.
 - **Cart quantity cannot exceed stock.** Decreasing the last unit in the cart opens the remove confirmation.
+- **The saved cart is checked against the current product list.** Out-of-stock items are removed and prices and quantities are updated, with a notice. An order can only be placed once the list has loaded.
 - **Search, aisle and sort live in the URL.** A filtered list can be shared, and it survives a reload and the back button. "Products" in the menu returns to the last filters; the logo clears them.
 - **Actions that can be undone do not ask for confirmation.** Deleting an address and removing a favorite can be reversed with "Undo" in the notification.
-- **An unsaved product form does not close without asking.** If nothing changed, it does not ask.
+- **An unsaved product form does not close without asking**, whether by Esc, the close button, a link or the back button. If nothing changed, it does not ask.
 - **Orders are a demo.** No payment is taken, no request is sent to the API, and stock does not go down. Only the 50 most recent orders are kept, in this browser.
 - **Cart, favorites, addresses, orders, theme and language are kept in `localStorage`.** The theme follows the device setting until the user picks one.
 
