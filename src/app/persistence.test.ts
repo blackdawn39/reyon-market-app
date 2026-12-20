@@ -1,7 +1,7 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 import { addedToCart } from '@/features/cart/cartSlice';
 import { addedToFavorites } from '@/features/favorites/favoritesSlice';
-import { themeToggled } from '@/features/settings/settingsSlice';
+import { systemThemeChanged, themeToggled } from '@/features/settings/settingsSlice';
 import { makeProduct } from '@/test/utils';
 import { loadState, persistStore } from './persistence';
 import { createStore } from './store';
@@ -64,4 +64,17 @@ it('son siparişi korur, bozuk sipariş ve adresi atar', () => {
 
   save({ orders: { last: { ...last, placedAt: 'dün' } } });
   expect(createStore(loadState()).getState().orders.last).toBeNull();
+});
+
+it('tema seçilene kadar cihazın temasını izler', () => {
+  const store = createStore({ settings: { theme: 'light', themeChosen: false, language: 'tr' } });
+  const stop = persistStore(store);
+  store.dispatch(addedToCart({ product: makeProduct(), quantity: 1 }));
+  expect(loadState().settings?.theme).toBe('dark');
+
+  store.dispatch(systemThemeChanged('dark'));
+  store.dispatch(themeToggled());
+  store.dispatch(systemThemeChanged('dark'));
+  expect(loadState().settings).toMatchObject({ theme: 'light', themeChosen: true });
+  stop();
 });

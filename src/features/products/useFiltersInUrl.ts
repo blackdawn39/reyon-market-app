@@ -7,22 +7,27 @@ import { filtersChanged } from './filtersSlice';
 // Safari 30 saniyede 100'den fazla adres değişikliğine hata verir; yazarken seyreltilir.
 const MIN_WRITE_GAP_MS = 350;
 
+/** Bağlantının `state` değeri olarak verilirse liste filtresiz açılır. */
+export const CLEAR_FILTERS = 'clear-filters';
+
 /**
- * Filtreleri adres çubuğuyla eşler. Sayfa açılışında ve geri/ileri gidildiğinde
- * (POP) adres, diğer durumlarda store esas alınır.
+ * Filtreleri adres çubuğuyla eşler. Sayfa açılışında, geri/ileri gidildiğinde (POP) ve
+ * filtre taşıyan bağlantılarda adres, diğer durumlarda store esas alınır; böylece
+ * menüdeki "Ürünler" kalınan listeye döner.
  */
 export function useFiltersInUrl() {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const navigationType = useNavigationType();
-  const { key, search: query } = useLocation();
+  const { key, search: query, state } = useLocation();
   const filters = useAppSelector((state) => state.filters);
   const current = toSearchParams(filters);
   const readKey = useRef<string>(undefined);
   const lastWrite = useRef(0);
 
   useEffect(() => {
-    if (navigationType === 'POP' && readKey.current !== key) {
+    const fromLink = navigationType === 'PUSH' && (query !== '' || state === CLEAR_FILTERS);
+    if ((navigationType === 'POP' || fromLink) && readKey.current !== key) {
       readKey.current = key;
       const fromUrl = fromSearchParams(query);
       if (toSearchParams(fromUrl) !== current) {
@@ -43,5 +48,5 @@ export function useFiltersInUrl() {
     }
     const timer = setTimeout(write, wait);
     return () => clearTimeout(timer);
-  }, [navigationType, key, query, current, dispatch, navigate]);
+  }, [navigationType, key, query, state, current, dispatch, navigate]);
 }

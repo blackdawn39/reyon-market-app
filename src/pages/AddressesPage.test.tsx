@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeAll, expect, it } from 'vitest';
 import { renderApp } from '@/test/utils';
@@ -30,19 +30,45 @@ it('ad ve soyadda en az 2 karakter ister', async () => {
   expect(await screen.findAllByText('En az 2 karakter girin')).toHaveLength(2);
 });
 
-it('geçerli adresi listeye ekler ve seçer', async () => {
-  await open();
+it('adda rakamı, uzun adresi kabul etmez', async () => {
+  const store = await open();
+  await userEvent.type(screen.getByLabelText('Ad'), '1234');
+  await userEvent.click(screen.getByLabelText('Adres'));
+  await userEvent.paste('a'.repeat(251));
+  await submit();
+  expect(await screen.findByText('Rakam kullanmayın')).toBeInTheDocument();
+  expect(screen.getByText('En fazla 250 karakter girin')).toBeInTheDocument();
+  expect(store.getState().addresses.items).toEqual([]);
+});
+
+const fillAddress = async () => {
   await userEvent.type(screen.getByLabelText('Ad'), 'Deniz');
   await userEvent.type(screen.getByLabelText('Soyad'), 'Kaya');
   await userEvent.type(screen.getByLabelText('Telefon numarası'), '0532 123 45 67');
   await userEvent.type(screen.getByLabelText('Şehir'), 'İzmir');
   await userEvent.type(screen.getByLabelText('İlçe'), 'Konak');
   await userEvent.type(screen.getByLabelText('Adres'), 'Örnek Sokak 1');
+};
+
+it('geçerli adresi listeye ekler, seçer ve listeye götürür', async () => {
+  await open();
+  await fillAddress();
   await submit();
 
   expect(await screen.findByRole('radio', { name: /Deniz Kaya/ })).toBeChecked();
   expect(screen.getByText('+90 532 123 45 67')).toBeInTheDocument();
   expect(screen.getByLabelText('Ad')).toHaveValue('');
+  expect(screen.getByRole('heading', { name: 'Kayıtlı adresler' })).toHaveFocus();
+});
+
+it('aynı adresi ikinci kez eklemez', async () => {
+  const { getState } = await open();
+  for (let round = 0; round < 2; round += 1) {
+    await fillAddress();
+    await submit();
+    await waitFor(() => expect(screen.getByLabelText('Ad')).toHaveValue(''));
+  }
+  expect(getState().addresses.items).toHaveLength(1);
 });
 
 it('silinen adres geri alınınca yerine ve seçimine döner', async () => {

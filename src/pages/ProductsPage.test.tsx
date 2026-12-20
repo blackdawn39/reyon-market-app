@@ -177,7 +177,9 @@ it('uzun listeyi parça parça gösterir', async () => {
 });
 
 it('favoriden çıkarma geri alınınca ürün eski yerine döner', async () => {
-  const favorites = { items: [makeProduct(), makeProduct({ id: 2, title: 'Armut' })] };
+  const favorites = {
+    items: [makeProduct(), makeProduct({ id: 2, title: 'Armut', price: 5 })],
+  };
   const store = renderApp('/favorites', { favorites });
   await userEvent.click(screen.getByRole('button', { name: 'Favorilerden çıkar: Elma' }));
   expect(store.getState().favorites.items).toHaveLength(1);
@@ -279,7 +281,7 @@ it('etikete sığmayacak fiyatı, aşırı stoğu ve çok uzun adı kabul etmez'
   await userEvent.click(screen.getByRole('button', { name: 'Kaydet' }));
 
   expect(await screen.findByText('En fazla 100 karakter girin')).toBeInTheDocument();
-  expect(screen.getByText(/0 ile 999.999,99 arasında/)).toBeInTheDocument();
+  expect(screen.getByText(/999.999,99’u aşmayan/)).toBeInTheDocument();
   expect(screen.getByText(/0 ile 99.999 arasında/)).toBeInTheDocument();
   expect(fetchMock).toHaveBeenCalledTimes(1);
 });

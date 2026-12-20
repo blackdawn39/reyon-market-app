@@ -60,9 +60,13 @@ const address = {
 };
 
 /** Sepeti, favorisi ve adresi dolu bir kullanıcıyla başlatır. */
-export async function seedUser(page: Page, settings: { theme: string; language: string }) {
+export async function seedUser(
+  page: Page,
+  settings: { theme: string; language: string },
+  cartProduct = {},
+) {
   const state = {
-    cart: { items: [{ product: products[0], quantity: 2 }] },
+    cart: { items: [{ product: { ...products[0], ...cartProduct }, quantity: 2 }] },
     favorites: { items: [products[1]] },
     addresses: { items: [address], selectedId: address.id },
     settings,

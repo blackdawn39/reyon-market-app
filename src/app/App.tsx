@@ -1,12 +1,14 @@
 import { useEffect } from 'react';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { systemThemeChanged } from '@/features/settings/settingsSlice';
 import { i18n } from '@/i18n';
-import { useAppSelector } from './hooks';
+import { useAppDispatch, useAppSelector } from './hooks';
 import { routes } from './routes';
 
 const router = createBrowserRouter(routes);
 
 export function App() {
+  const dispatch = useAppDispatch();
   const { theme, language } = useAppSelector((state) => state.settings);
 
   // Redux'taki ayarları React dışındaki sistemlere (DOM ve i18next) yansıtır.
@@ -18,6 +20,13 @@ export function App() {
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute('content', getComputedStyle(root).getPropertyValue('--surface').trim());
   }, [theme]);
+
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-color-scheme: dark)');
+    const follow = () => dispatch(systemThemeChanged(query.matches ? 'dark' : 'light'));
+    query.addEventListener('change', follow);
+    return () => query.removeEventListener('change', follow);
+  }, [dispatch]);
 
   useEffect(() => {
     document.documentElement.lang = language;

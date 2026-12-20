@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { mockApi } from './setup';
+import { mockApi, seedUser } from './setup';
 
 test.beforeEach(async ({ page }) => {
   await mockApi(page);
@@ -50,6 +50,47 @@ test('reyon seçimi adrese yazılır ve üründen geri dönünce korunur', async
   await expect(page.getByRole('heading', { level: 1, name: 'Apple' })).toBeVisible();
   await page.goBack();
   await expect(page.getByRole('radio', { name: 'Gıda' })).toBeChecked();
+});
+
+test('reyonun tümü yeni sekmede de süzülü, logo filtresiz açılır', async ({ page }) => {
+  await page.goto('/products/1');
+  const href = await page.getByRole('link', { name: 'Reyona git' }).getAttribute('href');
+  expect(href).toBe('/?category=beauty');
+  await page.getByRole('link', { name: 'Reyona git' }).click();
+  await expect(page.getByRole('radio', { name: 'Güzellik' })).toBeChecked();
+
+  await page.getByRole('link', { name: 'Reyon Market' }).click();
+  await expect(page.getByRole('radio', { name: 'Tüm kategoriler' })).toBeChecked();
+  await expect(page).toHaveURL('/');
+});
+
+test('doğrudan açılan sepette kayıtlı fiyat güncellenir', async ({ page }) => {
+  await seedUser(page, { theme: 'light', language: 'tr' }, { price: 1 });
+  await page.goto('/cart');
+  await expect(page.getByText('$160,00').first()).toBeVisible();
+});
+
+test('ilk tıklamada gönderilen form hatalı alanı gösterir, kaydedince listeye çıkar', async ({
+  page,
+}) => {
+  await page.goto('/addresses');
+  const submit = page.getByRole('button', { name: 'Adresi kaydet' });
+  const name = page.getByLabel('Ad', { exact: true });
+  await page.getByLabel('Soyad').fill('Kaya');
+  await page.getByLabel('Telefon numarası').fill('0532 123 45 67');
+  await page.getByLabel('Şehir').fill('İzmir');
+  await page.getByLabel('İlçe').fill('Konak');
+  await name.fill('1234');
+  // Alandan çıkarken beliren hata düğmeyi kaydırsa da tıklama boşa gitmemeli.
+  await page.getByLabel('Adres', { exact: true }).fill('a'.repeat(251));
+  await submit.click();
+  await expect(name).toBeFocused();
+  await expect(name).toBeInViewport({ ratio: 1 });
+
+  await name.fill('Deniz');
+  await page.getByLabel('Adres', { exact: true }).fill('Örnek Sokak 1');
+  await submit.click();
+  await expect(page.getByRole('radio', { name: /Deniz Kaya/ })).toBeInViewport();
 });
 
 // jsdom popover ve dialog davranışını bilmez; bunlar ancak gerçek tarayıcıda denenir.

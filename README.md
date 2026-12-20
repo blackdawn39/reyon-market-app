@@ -75,11 +75,11 @@ src/
 - **`price` indirimli fiyat sayıldı.** API indirim oranını verir ama fiyata yansıyıp yansımadığını belirtmez. Üstü çizili eski fiyat bu orandan hesaplanır. %5'in altındaki oranlar gösterilmez, fiyatı elle değiştirilen üründe indirim kalkar.
 - **API'nin hazır metinleri uygulamada çevrilir.** Kargo, garanti, iade ve yorumlar sınırlı sayıda İngilizce kalıptan oluşur (`apiTexts.ts`). Ürün adı ve açıklaması API'deki gibi İngilizce kalır.
 - **Sepet miktarı stoğu aşamaz.** Sepette son adet azaltılmak istenirse kaldırma onayı açılır.
-- **Arama, kategori ve sıralama adres çubuğunda tutulur.** Filtreli liste paylaşılabilir, yenilemede ve geri gidince korunur.
+- **Arama, kategori ve sıralama adres çubuğunda tutulur.** Filtreli liste paylaşılabilir, yenilemede ve geri gidince korunur. Menüdeki "Ürünler" kalınan filtrelere döner, logo filtreleri temizler.
 - **Geri alınabilen işler onay sormaz.** Adres silme ve favoriden çıkarma, bildirimdeki "Geri al" ile geri döner.
 - **Kaydedilmemiş ürün formu sormadan kapanmaz.** Değişiklik yoksa soru da çıkmaz.
 - **Sipariş demodur.** Ödeme alınmaz, API'ye istek gönderilmez ve stok düşmez. Yalnızca son sipariş saklanır.
-- **Sepet, favoriler, adresler, son sipariş, tema ve dil `localStorage`'da saklanır.**
+- **Sepet, favoriler, adresler, son sipariş, tema ve dil `localStorage`'da saklanır.** Tema, kullanıcı seçene kadar cihazın ayarını izler.
 
 ## Yayına alma
 

@@ -26,8 +26,12 @@ const addressesSlice = createSlice({
     addressAdded: {
       prepare: (address: Omit<Address, 'id'>) => ({ payload: { ...address, id: nanoid() } }),
       reducer(state, action: PayloadAction<Address>) {
-        state.items.unshift(action.payload);
-        state.selectedId = action.payload.id;
+        const key = ({ id: _id, ...fields }: Address) =>
+          JSON.stringify(Object.entries(fields).sort());
+        const same = state.items.find((item) => key(item) === key(action.payload));
+        // Aynı adres ikinci kez kaydedilmez, yalnızca seçilir.
+        if (!same) state.items.unshift(action.payload);
+        state.selectedId = (same ?? action.payload).id;
       },
     },
     addressSelected(state, action: PayloadAction<string>) {

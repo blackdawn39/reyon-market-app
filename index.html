@@ -29,7 +29,9 @@
       (function () {
         var theme;
         try {
-          theme = JSON.parse(localStorage.getItem('reyon-market')).settings.theme;
+          var settings = JSON.parse(localStorage.getItem('reyon-market')).settings;
+          // Kullanıcı seçmediyse kayıtlı tema değil cihazın teması geçerlidir.
+          if (settings.themeChosen !== false) theme = settings.theme;
         } catch (e) {}
         if (theme !== 'light' && theme !== 'dark') {
           theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';

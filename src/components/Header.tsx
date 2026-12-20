@@ -8,6 +8,7 @@ import { paths } from '@/app/paths';
 import { selectCartCount } from '@/features/cart/cartSlice';
 import { selectFavorites } from '@/features/favorites/favoritesSlice';
 import { languageChanged, themeToggled, type Language } from '@/features/settings/settingsSlice';
+import { CLEAR_FILTERS } from '@/features/products/useFiltersInUrl';
 import styles from './Header.module.scss';
 import { IconButton } from './IconButton';
 
@@ -53,7 +54,8 @@ export function Header() {
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
-        <Link to={paths.products} className={styles.brand}>
+        {/* Logo temiz bir başlangıçtır; menüdeki "Ürünler" ise kalınan filtrelere döner. */}
+        <Link to={paths.products} state={CLEAR_FILTERS} className={styles.brand}>
           {t('common.appName')}
         </Link>
 

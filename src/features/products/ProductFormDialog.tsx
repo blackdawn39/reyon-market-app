@@ -38,7 +38,7 @@ const productSchema = object({
     .min(0, message('validation.stock'))
     .max(99_999, message('validation.stock')),
   category: string().required(message('validation.required')),
-  description: string().trim().default(''),
+  description: string().trim().max(1000, message('validation.max1000')).default(''),
   thumbnail: string()
     .trim()
     .matches(/^https?:\/\/\S+$/, {

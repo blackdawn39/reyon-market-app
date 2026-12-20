@@ -1,12 +1,15 @@
 import { Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Outlet, ScrollRestoration } from 'react-router-dom';
+import { useGetProductsQuery } from '@/features/products/productsApi';
 import { Header } from './Header';
 import styles from './Layout.module.scss';
 import { Toaster } from './Toaster';
 
 export function Layout() {
   const { t } = useTranslation();
+  // Doğrudan sepetle açılan sayfada da kayıtlı fiyat ve stoklar güncellensin.
+  useGetProductsQuery(undefined, { selectFromResult: () => ({}) });
   return (
     <>
       <a className={styles.skipLink} href="#main">

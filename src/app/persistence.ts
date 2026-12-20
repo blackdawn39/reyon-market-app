@@ -39,6 +39,8 @@ export function loadState(): Partial<PersistedState> {
   }
 
   const { addresses, cart, favorites, orders, settings } = saved;
+  const themeChosen =
+    settings?.themeChosen !== false && (settings?.theme === 'light' || settings?.theme === 'dark');
   return {
     // Tek bir bozuk satır uygulamayı her açılışta çökertmesin.
     ...(Array.isArray(addresses?.items) && {
@@ -50,8 +52,8 @@ export function loadState(): Partial<PersistedState> {
     }),
     ...(isOrder(orders?.last) && { orders }),
     settings: {
-      theme:
-        settings?.theme === 'light' || settings?.theme === 'dark' ? settings.theme : systemTheme(),
+      theme: themeChosen ? settings!.theme! : systemTheme(),
+      themeChosen,
       language: settings?.language === 'en' ? 'en' : 'tr',
     },
   };

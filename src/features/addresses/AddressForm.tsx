@@ -12,8 +12,10 @@ import styles from './AddressForm.module.scss';
 import { addressAdded } from './addressesSlice';
 import { CITIES } from './cities';
 
-const requiredText = () => string().trim().required(message('validation.required'));
-const nameText = () => requiredText().min(2, message('validation.min2'));
+const requiredText = () =>
+  string().trim().required(message('validation.required')).max(100, message('validation.max100'));
+const nameText = () =>
+  requiredText().min(2, message('validation.min2')).matches(/^\D*$/, message('validation.name'));
 
 const addressSchema = object({
   firstName: nameText(),
@@ -25,8 +27,8 @@ const addressSchema = object({
   ),
   city: requiredText(),
   district: requiredText(),
-  addressLine: requiredText(),
-  doorNumber: string().trim().default(''),
+  addressLine: requiredText().max(250, message('validation.max250')),
+  doorNumber: string().trim().max(20, message('validation.max20')).default(''),
 });
 
 const initialValues = {
@@ -39,7 +41,7 @@ const initialValues = {
   doorNumber: '',
 };
 
-export function AddressForm() {
+export function AddressForm({ onSaved }: { onSaved: () => void }) {
   const { t } = useTranslation();
   const dispatch = useAppDispatch();
 
@@ -52,6 +54,7 @@ export function AddressForm() {
         dispatch(addressAdded({ ...address, phone: parsePhone(address.phone) ?? address.phone }));
         dispatch(toastShown(t('toast.addressSaved')));
         resetForm();
+        onSaved();
       }}
     >
       <ValidatedForm className={styles.form}>
