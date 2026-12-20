@@ -1,87 +1,87 @@
 # Reyon Market
 
-**Fırat Ayer** tarafından geliştirilmiş market uygulaması. Ürünler [DummyJSON](https://dummyjson.com/docs/products) API'sinden gelir.
+A grocery and shopping app built by **Fırat Ayer**. Products come from the [DummyJSON](https://dummyjson.com/docs/products) API.
 
-![Ürün listesi](docs/products-light.png)
+![Product list](docs/products-light.png)
 
-| Ürün detayı                       | Gece teması, İngilizce, reyon seçimi |
-| --------------------------------- | ------------------------------------ |
-| ![Detay](docs/product-detail.png) | ![Gece](docs/products-dark-en.png)   |
+| Product detail                             | Dark theme, English, aisle filter        |
+| ------------------------------------------ | ---------------------------------------- |
+| ![Product detail](docs/product-detail.png) | ![Dark theme](docs/products-dark-en.png) |
 
-| Sepetten kaldırma onayı  | Sipariş özeti                 |
-| ------------------------ | ----------------------------- |
-| ![Modal](docs/modal.png) | ![Sipariş](docs/checkout.png) |
+| Remove-from-cart confirmation          | Order summary                       |
+| -------------------------------------- | ----------------------------------- |
+| ![Remove confirmation](docs/modal.png) | ![Order summary](docs/checkout.png) |
 
-| Mobil sepet                     | Mobil sipariş onayı             |
-| ------------------------------- | ------------------------------- |
-| ![Mobil sepet](docs/m-cart.png) | ![Mobil onay](docs/m-order.png) |
+| Mobile cart                     | Mobile order confirmation                |
+| ------------------------------- | ---------------------------------------- |
+| ![Mobile cart](docs/m-cart.png) | ![Mobile confirmation](docs/m-order.png) |
 
-## Çalıştırma
+## Getting started
 
-Node.js 20.19 veya üzeri gerekir.
+Requires Node.js 20.19 or later.
 
 ```bash
 npm install
 npm run dev
 ```
 
-| Komut              | Ne yapar                                  |
-| ------------------ | ----------------------------------------- |
-| `npm run check`    | Biçim, lint, test ve derlemeyi çalıştırır |
-| `npm test`         | Testleri çalıştırır                       |
-| `npm run test:e2e` | Uçtan uca testleri çalıştırır             |
-| `npm run build`    | `dist/` klasörüne üretim derlemesi alır   |
-| `npm run preview`  | Üretim derlemesini yerelde açar           |
+| Command            | What it does                               |
+| ------------------ | ------------------------------------------ |
+| `npm run check`    | Runs formatting, lint, tests and the build |
+| `npm test`         | Runs the unit and component tests          |
+| `npm run test:e2e` | Runs the end-to-end tests                  |
+| `npm run build`    | Builds for production into `dist/`         |
+| `npm run preview`  | Serves the production build locally        |
 
-## Ekranlar
+## Screens
 
-- **Ürünler:** ada göre arama, görselli reyon şeridi, indirime, önem derecesine ve fiyata göre sıralama, miktar seçerek sepete ekleme, favorileme, ürün ekleme / düzenleme / silme.
-- **Ürün detayı:** görseller, marka, açıklama, stok durumu, kargo, garanti ve iade koşulları, yorumlar, benzer ürünler, miktar seçerek sepete ekleme ve favorileme.
-- **Favoriler:** favori ürünler ve buradan sepete ekleme.
-- **Sepet:** miktar artırma ve azaltma, onaylı kaldırma, anlık toplam. Ürün zaten favorideyse modalda yalnızca "Ürünü sepetten çıkar" düğmesi görünür.
-- **Teslimat adresi:** kayıtlı adresler ve Formik + Yup ile doğrulanan adres formu.
-- **Sipariş özeti ve onay:** adres ve ürünlerin son kontrolü, ardından sipariş numaralı onay ekranı.
-- **Siparişlerim:** verilen siparişler, ürün dökümü ve teslimat adresiyle.
+- **Products:** search by name, an aisle strip with pictures, sorting by discount, rating and price, adding to the cart with a chosen quantity, favorites, and adding, editing and deleting products.
+- **Product detail:** images, brand, description, stock status, shipping, warranty and return terms, reviews, similar products, adding to the cart with a chosen quantity, and favorites.
+- **Favorites:** favorite products, which can be added to the cart from here.
+- **Cart:** increase and decrease quantities, remove with confirmation, live total. If the product is already a favorite, the dialog shows only the "Remove from cart" button.
+- **Delivery address:** saved addresses and an address form validated with Formik and Yup.
+- **Order summary and confirmation:** a final check of the address and items, then a confirmation screen with an order number.
+- **My orders:** past orders with their items and delivery address.
 
-## Testler
+## Tests
 
-- **Birim ve bileşen testleri** (`src/**/*.test.tsx`): Vitest ve Testing Library.
-- **Uçtan uca testler** (`e2e/`): Playwright ile masaüstü Chromium ve iPhone boyutunda WebKit. Sipariş akışını, gerçek tarayıcı isteyen pencere ve menü davranışlarını, erişilebilirliği (axe) ve telefon ve tablet genişliğinde taşmayı dener. API taklit edilir. İlk çalıştırmadan önce tarayıcılar indirilmelidir: `npx playwright install chromium webkit`.
-- **GitHub Actions** her gönderimde ikisini de çalıştırır.
+- **Unit and component tests** (`src/**/*.test.tsx`): Vitest and Testing Library.
+- **End-to-end tests** (`e2e/`): Playwright on desktop Chromium and on WebKit at iPhone size. They cover the order flow, dialog and menu behavior that needs a real browser, accessibility (axe), and overflow at phone and tablet widths. The API is mocked. Download the browsers before the first run: `npx playwright install chromium webkit`.
+- **GitHub Actions** runs both on every push.
 
-## Teknolojiler
+## Tech stack
 
-React 19, TypeScript, Redux Toolkit ve RTK Query, react-router-dom, SCSS Modules, Formik + Yup, i18next, Vite, Vitest + Testing Library, Playwright, ESLint, Prettier.
+React 19, TypeScript, Redux Toolkit and RTK Query, react-router-dom, SCSS Modules, Formik + Yup, i18next, Vite, Vitest + Testing Library, Playwright, ESLint, Prettier.
 
-## Klasör yapısı
+## Project structure
 
 ```
 src/
-├── app/         store, kalıcılık, rotalar
-├── components/  yeniden kullanılabilir, tipli bileşenler
-├── features/    alan bazlı kod: products, cart, favorites, addresses, settings, toast
-├── pages/       rotalara karşılık gelen ekranlar
-├── i18n/        Türkçe ve İngilizce metinler
-├── styles/      tema değişkenleri ve mixin'ler
-├── test/        test kurulumu ve yardımcıları
-└── utils/       ortak yardımcılar
+├── app/         store, persistence, routes
+├── components/  reusable, typed components
+├── features/    code by domain: products, cart, favorites, addresses, orders, settings, toast
+├── pages/       screens that map to routes
+├── i18n/        Turkish and English strings
+├── styles/      theme variables and mixins
+├── test/        test setup and helpers
+└── utils/       shared helpers
 ```
 
-## Kararlar
+## Decisions
 
-- **CRUD değişiklikleri oturumluktur.** DummyJSON yazma isteklerini kabul eder ama saklamaz. İstekler gerçekten gönderilir, sonuç RTK Query önbelleğine işlenir. Sayfa yenilenince liste API'deki haline döner. Uygulamada eklenen bir ürünün sunucuda kaydı olmadığı için düzenleme ve silmesi yalnızca istemcide yapılır.
-- **Arama istemcide yapılır.** API'nin arama ucu ürün adı dışındaki alanlara da bakar; burada yalnızca ada göre aranır.
-- **"Önem derecesi" sıralaması ürün puanını (`rating`) kullanır.** API'de buna en yakın alan budur.
-- **Sepette zaten olan ürün yeniden eklenirse miktarı artar.** İkinci bir satır açılmaz.
-- **`price` indirimli fiyat sayıldı.** API indirim oranını verir ama fiyata yansıyıp yansımadığını belirtmez. Üstü çizili eski fiyat bu orandan hesaplanır. %5'in altındaki oranlar gösterilmez, fiyatı elle değiştirilen üründe indirim kalkar.
-- **API'nin hazır metinleri uygulamada çevrilir.** Kargo, garanti, iade ve yorumlar sınırlı sayıda İngilizce kalıptan oluşur (`apiTexts.ts`). Ürün adı ve açıklaması API'deki gibi İngilizce kalır.
-- **Sepet miktarı stoğu aşamaz.** Sepette son adet azaltılmak istenirse kaldırma onayı açılır.
-- **Arama, kategori ve sıralama adres çubuğunda tutulur.** Filtreli liste paylaşılabilir, yenilemede ve geri gidince korunur. Menüdeki "Ürünler" kalınan filtrelere döner, logo filtreleri temizler.
-- **Geri alınabilen işler onay sormaz.** Adres silme ve favoriden çıkarma, bildirimdeki "Geri al" ile geri döner.
-- **Kaydedilmemiş ürün formu sormadan kapanmaz.** Değişiklik yoksa soru da çıkmaz.
-- **Sipariş demodur.** Ödeme alınmaz, API'ye istek gönderilmez ve stok düşmez. Yalnızca bu tarayıcıda, en yeni 50 sipariş saklanır.
-- **Sepet, favoriler, adresler, siparişler, tema ve dil `localStorage`'da saklanır.** Tema, kullanıcı seçene kadar cihazın ayarını izler.
+- **Product changes last for the session.** DummyJSON accepts write requests but does not store them. The requests are really sent, and the result is written into the RTK Query cache. After a reload the list returns to what the API holds. A product added in the app has no record on the server, so editing and deleting it happen only on the client.
+- **Search runs on the client.** The API's search endpoint also matches fields other than the product name; here only the name is searched.
+- **The "rating" sort uses the product rating (`rating`).** It is the closest field the API offers.
+- **Adding a product that is already in the cart increases its quantity.** No second line is created.
+- **`price` is treated as the discounted price.** The API gives a discount rate but does not say whether the price already includes it. The struck-through old price is calculated from that rate. Rates below 5% are not shown, and the discount is dropped when a product's price is edited by hand.
+- **The API's canned texts are translated in the app.** Shipping, warranty, returns and reviews come from a small set of English phrases (`apiTexts.ts`). Product names and descriptions stay in English, as in the API.
+- **Cart quantity cannot exceed stock.** Decreasing the last unit in the cart opens the remove confirmation.
+- **Search, aisle and sort live in the URL.** A filtered list can be shared, and it survives a reload and the back button. "Products" in the menu returns to the last filters; the logo clears them.
+- **Actions that can be undone do not ask for confirmation.** Deleting an address and removing a favorite can be reversed with "Undo" in the notification.
+- **An unsaved product form does not close without asking.** If nothing changed, it does not ask.
+- **Orders are a demo.** No payment is taken, no request is sent to the API, and stock does not go down. Only the 50 most recent orders are kept, in this browser.
+- **Cart, favorites, addresses, orders, theme and language are kept in `localStorage`.** The theme follows the device setting until the user picks one.
 
-## Yayına alma
+## Deployment
 
-Vercel için `vercel.json`, Netlify için `public/_redirects` hazırdır. Depoyu içe aktarmak yeterlidir (derleme komutu `npm run build`, çıktı klasörü `dist`). Paylaşım görselinin tam adresi bu iki serviste kendiliğinden bulunur; başka yerde `VITE_SITE_URL` ortam değişkeniyle verilir.
+`vercel.json` for Vercel and `public/_redirects` for Netlify are included. Importing the repository is enough (build command `npm run build`, output directory `dist`). On those two services the full URL of the social preview image is detected automatically; elsewhere, set it with the `VITE_SITE_URL` environment variable.
