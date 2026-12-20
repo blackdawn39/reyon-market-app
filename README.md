@@ -2,6 +2,8 @@
 
 A grocery and shopping app built by **Fırat Ayer**. Products come from the [DummyJSON](https://dummyjson.com/docs/products) API.
 
+**Live demo:** https://blackdawn39.github.io/reyon-market-app/
+
 ![Product list](docs/products-light.png)
 
 | Product detail                             | Dark theme, English, aisle filter        |
@@ -83,5 +85,7 @@ src/
 - **Cart, favorites, addresses, orders, theme and language are kept in `localStorage`.** The theme follows the device setting until the user picks one.
 
 ## Deployment
+
+The live site is on GitHub Pages: **https://blackdawn39.github.io/reyon-market-app/**. After the tests pass, every push to `main` publishes it again (`.github/workflows/ci.yml`).
 
 `vercel.json` for Vercel and `public/_redirects` for Netlify are included. Importing the repository is enough (build command `npm run build`, output directory `dist`). On those two services the full URL of the social preview image is detected automatically; elsewhere, set it with the `VITE_SITE_URL` environment variable.

@@ -2,7 +2,7 @@ import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
-/** Paylaşım görseli tam adres ister; Vercel ve Netlify bunu derlemede kendisi verir. */
+/** Paylaşım görseli tam adres ister; Vercel ve Netlify bunu derlemede kendisi verir, GitHub Pages iş akışı VITE_SITE_URL ile. */
 const { VITE_SITE_URL, VERCEL_PROJECT_PRODUCTION_URL, NETLIFY, URL: NETLIFY_URL } = process.env;
 const siteUrl =
   VITE_SITE_URL ??
@@ -11,6 +11,8 @@ const siteUrl =
   '';
 
 export default defineConfig({
+  // GitHub Pages siteyi depo adının altında yayınlar; derlemede BASE_PATH ile verilir.
+  base: process.env.BASE_PATH ?? '/',
   plugins: [
     react(),
     {

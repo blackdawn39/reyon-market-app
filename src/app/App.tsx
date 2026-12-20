@@ -5,7 +5,8 @@ import { i18n } from '@/i18n';
 import { useAppDispatch, useAppSelector } from './hooks';
 import { routes } from './routes';
 
-const router = createBrowserRouter(routes);
+// GitHub Pages'te uygulama /reyon-market-app/ altında çalışır.
+const router = createBrowserRouter(routes, { basename: import.meta.env.BASE_URL });
 
 export function App() {
   const dispatch = useAppDispatch();
