@@ -107,6 +107,7 @@ it('stoğu sıfırlanan ürünü sepetten çıkarır', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Kaydet' }));
 
   await vi.waitFor(() => expect(store.getState().cart.items).toEqual([]));
+  expect(await screen.findByText(/^Kaydedildi: Elma\. Stokta kalmadığı için/)).toBeInTheDocument();
 });
 
 it('iki ondalıktan uzun fiyatı kabul etmez', async () => {

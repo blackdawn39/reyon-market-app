@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { paths } from '@/app/paths';
 import { selectCartCount } from '@/features/cart/cartSlice';
@@ -44,8 +44,16 @@ interface NavItemProps {
 }
 
 function NavItem({ to, icon: Icon, label, badge }: NavItemProps) {
+  const isHere = useLocation().pathname === to;
   return (
-    <NavLink to={to} end className={({ isActive }) => clsx(styles.link, isActive && styles.active)}>
+    <NavLink
+      to={to}
+      end
+      // Filtreli listedeyken "Ürünler" aynı listede kalır; geçmişe kopyası eklenirse
+      // geri tuşu ilk basışta bir şey yapmaz.
+      replace={isHere || undefined}
+      className={({ isActive }) => clsx(styles.link, isActive && styles.active)}
+    >
       <Icon size={20} aria-hidden />
       {label}
       {badge}

@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { act, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeAll, beforeEach, expect, it, vi } from 'vitest';
 import { makeProduct, renderApp } from '@/test/utils';
@@ -113,4 +113,21 @@ it('stoğu biten ürünü siparişe katmaz, bunu bildirir', async () => {
   expect(screen.getByRole('status')).toHaveTextContent(
     'Stokta kalmadığı için sepetten çıkarıldı: Armut. Sepette fiyatı ya da adedi güncellendi: Elma.',
   );
+});
+
+it('sunucu cevap vermezse beklemeyi bırakıp tekrar denetir', async () => {
+  vi.useFakeTimers();
+  try {
+    fetchMock.mockImplementation(
+      ({ signal }) =>
+        new Promise((_resolve, reject) =>
+          signal.addEventListener('abort', () => reject(signal.reason)),
+        ),
+    );
+    renderApp('/checkout', { cart, addresses });
+    await act(() => vi.advanceTimersByTimeAsync(60_000));
+    expect(screen.getByRole('button', { name: 'Tekrar dene' })).toBeInTheDocument();
+  } finally {
+    vi.useRealTimers();
+  }
 });

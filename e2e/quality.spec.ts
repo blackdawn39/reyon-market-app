@@ -15,6 +15,8 @@ const PAGES = [
 
 for (const theme of ['light', 'dark']) {
   test(`erişilebilirlik ihlali yok (${theme})`, async ({ page }) => {
+    // Renk geçişinin ortasında ölçülen kontrast hatalı çıkar.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await mockApi(page);
     await seedUser(page, { theme, language: 'tr' });
     for (const path of PAGES) {

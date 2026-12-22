@@ -8,6 +8,7 @@ import {
   selectFavorites,
 } from '@/features/favorites/favoritesSlice';
 import { toastShown } from '@/features/toast/toastSlice';
+import { keepFocus } from '@/utils/keepFocus';
 import type { Product } from './types';
 
 /** Ürün kartındaki işlemleri kullanıcı bildirimiyle birlikte yürütür. */
@@ -30,8 +31,11 @@ export function useProductActions(product: Product) {
         // Abonelik yerine anlık okuma: favoriler değişince tüm kartlar yeniden çizilmesin.
         const index = selectFavorites(store.getState()).findIndex((item) => item.id === product.id);
         const undo = favoriteRestored({ product, index });
+        // Favoriler ekranında kart da düğmesiyle birlikte kalkar.
+        const restoreFocus = keepFocus();
         dispatch(removedFromFavorites(product.id));
         dispatch(toastShown(t('toast.removedFromFavorites', { title }), { undo }));
+        restoreFocus();
       }
     },
   };

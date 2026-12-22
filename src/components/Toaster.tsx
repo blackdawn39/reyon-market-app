@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { toastDismissed, type ToastData } from '@/features/toast/toastSlice';
+import { keepFocus } from '@/utils/keepFocus';
 import styles from './Toaster.module.scss';
 
 const VISIBLE_MS = 3500;
@@ -40,8 +41,10 @@ function Toast({ toast: { message, tone, undo } }: { toast: ToastData }) {
           type="button"
           className={styles.undo}
           onClick={() => {
+            const restoreFocus = keepFocus();
             dispatch(undo);
             dispatch(toastDismissed());
+            restoreFocus();
           }}
         >
           {t('common.undo')}

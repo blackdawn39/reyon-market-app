@@ -1,6 +1,7 @@
 import { X } from 'lucide-react';
 import { useId, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { keepFocus } from '@/utils/keepFocus';
 import styles from './Dialog.module.scss';
 import { IconButton } from './IconButton';
 
@@ -24,8 +25,13 @@ export function Dialog({ title, children, onClose, closeOnBackdrop = true }: Dia
   // Layout effect: temizlik, öğe DOM'dan çıkmadan çalışmalı ki odak geri dönebilsin.
   useLayoutEffect(() => {
     const dialog = ref.current;
+    // Pencerede onaylanan silme, odağın döneceği düğmeyi de kaldırmış olabilir.
+    const restoreFocus = keepFocus();
     dialog?.showModal();
-    return () => dialog?.close();
+    return () => {
+      dialog?.close();
+      restoreFocus();
+    };
   }, []);
 
   return (

@@ -8,6 +8,8 @@ import { Button } from '@/components/Button';
 import { Dialog } from '@/components/Dialog';
 import { FormField } from '@/components/FormField';
 import { ValidatedForm } from '@/components/ValidatedForm';
+import { describeCartChanges } from '@/features/cart/cartChanges';
+import { selectCartItems } from '@/features/cart/cartSlice';
 import { toastShown } from '@/features/toast/toastSlice';
 import { useIsMounted } from '@/utils/useIsMounted';
 import { message } from '@/utils/validation';
@@ -96,6 +98,7 @@ export function ProductFormDialog({ product, categories, onClose }: ProductFormD
   };
 
   const save = async (draft: ProductDraft) => {
+    const cartBefore = selectCartItems(store.getState());
     try {
       if (product) {
         // Oran eski fiyata aitti; elle değişen fiyatın yanında uydurma indirim görünmesin.
@@ -108,7 +111,10 @@ export function ProductFormDialog({ product, categories, onClose }: ProductFormD
         const category = store.getState().filters.category && draft.category;
         dispatch(filtersChanged({ search: '', category, sort: 'default' }));
       }
-      dispatch(toastShown(t('toast.productSaved', { title: draft.title })));
+      const saved = t('toast.productSaved', { title: draft.title });
+      // Stoğu biten ürün sepetten çıkar; bu, kaydın yanında sessizce olmasın.
+      const cartNotice = describeCartChanges(cartBefore, selectCartItems(store.getState()));
+      dispatch(toastShown(cartNotice ? `${saved}. ${cartNotice}` : saved));
       if (isMounted()) onClose();
       return undefined;
     } catch {

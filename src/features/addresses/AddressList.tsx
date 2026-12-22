@@ -4,6 +4,7 @@ import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { EmptyState } from '@/components/EmptyState';
 import { IconButton } from '@/components/IconButton';
 import { toastShown } from '@/features/toast/toastSlice';
+import { keepFocus } from '@/utils/keepFocus';
 import { AddressDetails } from './AddressDetails';
 import { addressRemoved, addressRestored, addressSelected } from './addressesSlice';
 import styles from './AddressList.module.scss';
@@ -37,10 +38,12 @@ export function AddressList() {
             <IconButton
               label={t('addresses.removeNamed', { name })}
               onClick={() => {
+                const restoreFocus = keepFocus();
                 dispatch(addressRemoved(address.id));
                 const selected = address.id === selectedId;
                 const undo = addressRestored({ address, index, selected });
                 dispatch(toastShown(t('toast.addressRemoved'), { undo }));
+                restoreFocus();
               }}
             >
               <Trash2 size={18} aria-hidden />

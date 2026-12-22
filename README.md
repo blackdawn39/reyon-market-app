@@ -20,7 +20,7 @@ A grocery and shopping app built by **Fırat Ayer**. Products come from the [Dum
 
 ## Getting started
 
-Requires Node.js 20.19 or later.
+Requires Node.js 22.13 or later (22, 24 or 26).
 
 ```bash
 npm install
@@ -81,6 +81,8 @@ src/
 - **The saved cart is checked against the current product list.** Out-of-stock items are removed and prices and quantities are updated, with a notice. An order can only be placed once the list has loaded.
 - **Search, aisle and sort live in the URL.** A filtered list can be shared, and it survives a reload and the back button. "Products" in the menu returns to the last filters; the logo clears them.
 - **Actions that can be undone do not ask for confirmation.** Deleting an address and removing a favorite can be reversed with "Undo" in the notification.
+- **A request that gets no answer is dropped after 20 seconds**, and the screen offers to try again instead of waiting forever.
+- **Keyboard focus follows the content.** After a page change it moves to the new content; after a deletion it moves to the neighboring row.
 - **An unsaved product form does not close without asking**, whether by Esc, the close button, a link or the back button. If nothing changed, it does not ask.
 - **Orders are a demo.** No payment is taken, no request is sent to the API, and stock does not go down. Only the 50 most recent orders are kept, in this browser.
 - **Cart, favorites, addresses, orders, theme and language are kept in `localStorage`.** The theme follows the device setting until the user picks one.

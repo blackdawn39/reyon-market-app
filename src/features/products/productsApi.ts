@@ -6,6 +6,9 @@ const FIELDS = 'title,description,category,price,discountPercentage,rating,stock
 const DETAIL_FIELDS =
   'images,thumbnail,brand,shippingInformation,warrantyInformation,returnPolicy,reviews';
 
+/** Yavaş telefon bağlantısına yeter; cevap vermeyen sunucuda ekran sonsuza dek beklemez. */
+const TIMEOUT_MS = 20_000;
+
 /**
  * DummyJSON yazma isteklerini kabul eder ama saklamaz. Bu yüzden başarılı her
  * mutasyondan sonra listeyi yeniden çekmek yerine önbelleği kendimiz güncelliyoruz;
@@ -13,7 +16,7 @@ const DETAIL_FIELDS =
  */
 export const productsApi = createApi({
   reducerPath: 'productsApi',
-  baseQuery: fetchBaseQuery({ baseUrl: 'https://dummyjson.com/' }),
+  baseQuery: fetchBaseQuery({ baseUrl: 'https://dummyjson.com/', timeout: TIMEOUT_MS }),
   endpoints: (builder) => ({
     getProducts: builder.query<Product[], void>({
       // limit=0 tüm ürünleri getirir.
